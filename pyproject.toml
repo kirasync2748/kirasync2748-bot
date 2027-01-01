@@ -32,7 +32,7 @@ dev = [
     "pytest-cov==7.1.0",
     "ruff==0.17.6",
 ]
-docs = ["mkdocs-material==9.8.2"]
+docs = ["mkdocs-material==9.8.3"]
 
 [project.scripts]
 kirasync-bot = "kirasync_bot.cli:main"
