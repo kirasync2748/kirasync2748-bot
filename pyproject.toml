@@ -25,12 +25,12 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-    "mypy==2.4.1",
+    "mypy==2.5.0",
     "pip-audit==2.10.1",
-    "PyYAML==6.0.4",
+    "PyYAML==6.0.5",
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
-    "ruff==0.17.6",
+    "ruff==0.17.8",
 ]
 docs = ["mkdocs-material==9.8.2"]
 
