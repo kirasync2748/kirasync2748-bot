@@ -1,0 +1,78 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kirasync-bot"
+version = "1.0.0"
+description = "GitHub App toolkit: installation tokens, repository access and GitHub-verified bot commits."
+readme = "README.md"
+requires-python = ">=3.14"
+authors = [{ name = "kirasync2748" }]
+keywords = ["github-app", "automation", "commit-signing", "github-api"]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Version Control :: Git",
+    "Typing :: Typed",
+]
+dependencies = [
+    "cryptography==50.0.2",
+    "httpx==0.29.0",
+    "PyJWT==2.15.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "mypy==2.4.1",
+    "pip-audit==2.10.1",
+    "PyYAML==6.0.4",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.6",
+]
+docs = ["mkdocs-material==9.8.2"]
+
+[project.scripts]
+kirasync-bot = "kirasync_bot.cli:main"
+
+[project.urls]
+Homepage = "https://kirasync2748.github.io/kirasync2748-bot/"
+Repository = "https://github.com/kirasync2748/kirasync2748-bot"
+Issues = "https://github.com/kirasync2748/kirasync2748-bot/issues"
+Documentation = "https://kirasync2748.github.io/kirasync2748-bot/"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kirasync_bot"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers --strict-config"
+pythonpath = ["src"]
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+branch = true
+source = ["kirasync_bot"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 90
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+files = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "C4"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["kirasync_bot"]

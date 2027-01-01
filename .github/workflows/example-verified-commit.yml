@@ -1,0 +1,46 @@
+name: Bot - verified commit
+
+# The one workflow in this repository that needs the App secrets. It runs here,
+# authenticates as the App, commits to any repository the App is installed on
+# (this one by default), then asserts that GitHub reports the commit as
+# verified. Run it from Actions -> "Bot - verified commit" -> Run workflow.
+
+on:
+  workflow_dispatch:
+    inputs:
+      repository:
+        description: "Target repository as owner/name (empty means this repository)."
+        required: false
+        type: string
+        default: ""
+      branch:
+        description: "Target branch (created if missing)."
+        required: false
+        type: string
+        default: "automation/example"
+      path:
+        description: "File path to write."
+        required: false
+        type: string
+        default: "automation/example.txt"
+      content:
+        description: "File content (empty means a UTC timestamp)."
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  bot:
+    uses: ./.github/workflows/reusable-verified-commit.yml
+    with:
+      toolkit_repository: ${{ github.repository }}
+      toolkit_ref: ${{ github.sha }}
+      repository: ${{ inputs.repository != '' && inputs.repository || github.repository }}
+      branch: ${{ inputs.branch }}
+      message: "chore: verified commit from kirasync2748[bot]"
+      path: ${{ inputs.path }}
+      content: ${{ inputs.content }}
+    secrets: inherit

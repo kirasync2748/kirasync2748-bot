@@ -1,0 +1,41 @@
+version: 2
+
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      python-runtime:
+        patterns:
+          - "cryptography"
+          - "httpx"
+          - "PyJWT"
+      python-dev:
+        patterns:
+          - "mypy"
+          - "pip-audit"
+          - "PyYAML"
+          - "pytest"
+          - "pytest-cov"
+          - "ruff"
+      python-docs:
+        patterns:
+          - "mkdocs-material"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(ci)"
+    groups:
+      actions:
+        patterns:
+          - "*"
